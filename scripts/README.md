@@ -59,4 +59,7 @@ minutes: 75
 
 ## GitHub Actions
 
-仓库提供 [New daily note 工作流](../.github/workflows/new-daily-note.yml)。在 Actions 页面手动触发后，Runner 会调用 `new-day.ps1` 创建/更新当天记录、重建索引并自动提交回 `main`。如果当天记录已存在，工作流会失败而不会覆盖。
+仓库提供两个工作流：
+
+- [New daily note](../.github/workflows/new-daily-note.yml)：在 Actions 页面手动触发后，Runner 会调用 `new-day.ps1` 创建当天记录、重建索引并自动提交回 `main`。如果当天记录已存在，工作流会失败而不会覆盖。
+- [Sync daily index](../.github/workflows/sync-index.yml)：当你通过网页或本地推送修改 `daily/` 下的记录（例如补填 `summary`、`minutes`）时，自动重建索引并提交；也可以手动触发。由机器人自己产生的提交会跳过，避免循环。

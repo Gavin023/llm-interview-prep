@@ -87,6 +87,8 @@ pwsh scripts/build-index.ps1
 
 复制 [`daily/_template.md`](daily/_template.md) 为 `daily/YYYY-MM-DD.md`，手动维护索引，或运行 `pwsh scripts/build-index.ps1`。
 
+> 在 GitHub 网页或本地修改 `daily/` 下的记录后，仓库的 **Sync daily index** 工作流会自动刷新统计、目录和首页「最近记录」。本地想立即刷新时，运行 `pwsh scripts/build-index.ps1` 即可。
+
 ### 最近记录
 
 <!-- DAILY:START -->
