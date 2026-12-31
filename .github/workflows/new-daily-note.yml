@@ -1,0 +1,76 @@
+name: New daily note
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "日期（YYYY-MM-DD；留空表示北京时间今天）"
+        required: false
+        default: ""
+        type: string
+      title:
+        description: "今日标题"
+        required: true
+        default: "今日学习"
+        type: string
+      track:
+        description: "学习方向"
+        required: true
+        default: "mixed"
+        type: choice
+        options:
+          - mixed
+          - pretraining
+          - post-training
+          - inference
+          - review
+          - mock
+      focus:
+        description: "今日主线（可选）"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-notes-write
+  cancel-in-progress: false
+
+jobs:
+  create-daily-note:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create note and rebuild index
+        shell: bash
+        env:
+          TZ: Asia/Shanghai
+          INPUT_DATE: ${{ inputs.date }}
+          INPUT_TITLE: ${{ inputs.title }}
+          INPUT_TRACK: ${{ inputs.track }}
+          INPUT_FOCUS: ${{ inputs.focus }}
+        run: |
+          args=(-NoProfile -File scripts/new-day.ps1 -Date "$INPUT_DATE" -Title "$INPUT_TITLE" -Track "$INPUT_TRACK")
+          if [ -n "$INPUT_FOCUS" ]; then
+            args+=(-Focus "$INPUT_FOCUS")
+          fi
+          pwsh "${args[@]}"
+
+      - name: Commit and push
+        shell: bash
+        env:
+          INPUT_TITLE: ${{ inputs.title }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md daily
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "docs(daily): add daily note" -m "$INPUT_TITLE"
+          git push
