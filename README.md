@@ -90,7 +90,13 @@ pwsh scripts/build-index.ps1
 ### 最近记录
 
 <!-- DAILY:START -->
-_还没有记录。运行 `pwsh scripts/new-day.ps1` 开始第一篇。_
+**共 1 篇记录 · 累计 0 分钟**
+
+| 日期 | 方向 | 主题 | 用时 |
+| --- | --- | --- | ---: |
+| [2026-12-31](daily/2026-12-31.md) | 综合 | 开营：搭好系统，开始每日一题 | 0 min |
+
+[查看全部每日记录 →](daily/README.md)
 <!-- DAILY:END -->
 
 每周日把 [周复盘模板](templates/weekly-review.md) 复制到 `reviews/YYYY-Www.md`：闭卷抽查、统计掌握度、决定下周调整。每周只做这三件事，不写流水账。
